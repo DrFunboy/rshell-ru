@@ -10,7 +10,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-[BepInPlugin("local.rhell.demo.ru","Rhell RU Demo","0.4.4")]
+[BepInPlugin("local.rhell.demo.ru","Rhell RU Demo","0.4.5")]
 [BepInProcess("Rhell.exe")]
 public sealed class RhellRU : BaseUnityPlugin {
     static readonly Dictionary<string,string> map = new Dictionary<string,string>(StringComparer.OrdinalIgnoreCase);
@@ -219,7 +219,11 @@ public sealed class RhellRU : BaseUnityPlugin {
                 pill.anchoredPosition+=new Vector2(extra*(pill.pivot.x-0.5f)*pill.localScale.x,0);
             }
             // The text stretches across the background, including the pink rim.
+            // A right-edge pivot puts the entire horizontal inset on the right.
+            r.pivot=new Vector2(0.5f,0.5f);
+            r.anchoredPosition=Vector2.zero;
             r.sizeDelta=new Vector2(-60,-32);
+            t.alignment=TextAnchor.MiddleCenter;
         }
     }
     static void AdjustEffects(Text t) {
@@ -378,6 +382,16 @@ public sealed class RhellRU : BaseUnityPlugin {
                     case "Ui  Accessibility B": value=Lookup("Mild"); break;
                 }
                 bool fit=g.Populate(value,settings) && g.lineCount==1 && g.characterCountVisible>=value.Length;
+                if(!sage) {
+                    var r=t.rectTransform;
+                    var pill=(RectTransform)r.parent;
+                    Vector2 center=(Vector2)r.localPosition+
+                        (Vector2)(r.localRotation*Vector3.Scale(rect.center,r.localScale));
+                    var delta=center-pill.rect.center;
+                    bool centered=delta.sqrMagnitude<0.01f && settings.textAnchor==TextAnchor.MiddleCenter;
+                    log.LogInfo("Value center "+pill.parent.name+" delta="+delta+" centered="+centered);
+                    if(!centered || !fit) log.LogError("Accessibility layout failed: "+value);
+                }
                 log.LogInfo("Book layout "+value+" "+rect.size+" size="+g.fontSizeUsedForBestFit+" fit="+fit);
             }
         }
