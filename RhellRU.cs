@@ -10,7 +10,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-[BepInPlugin("local.rhell.demo.ru","Rhell RU Demo","0.4.3")]
+[BepInPlugin("local.rhell.demo.ru","Rhell RU Demo","0.4.4")]
 [BepInProcess("Rhell.exe")]
 public sealed class RhellRU : BaseUnityPlugin {
     static readonly Dictionary<string,string> map = new Dictionary<string,string>(StringComparer.OrdinalIgnoreCase);
@@ -196,6 +196,32 @@ public sealed class RhellRU : BaseUnityPlugin {
             t.resizeTextForBestFit=true;
         }
     }
+    static bool SageHeading(Text t) {
+        return t.name=="Subheader Text" && t.transform.parent && t.transform.parent.name=="Subheader Sage";
+    }
+    static bool AccessibilityValue(Text t) {
+        var p=t.transform.parent;
+        return t.name=="Text" && p && p.name=="Fill outline" && p.parent &&
+            p.parent.name.StartsWith("Ui  Accessibility ",StringComparison.Ordinal);
+    }
+    static void FitBookText(Text t) {
+        var r=t.rectTransform;
+        if(SageHeading(t)) {
+            // The original 707-unit text box allows two lines in a 90-unit row.
+            r.sizeDelta=new Vector2(r.sizeDelta.x,90);
+            r.anchoredPosition=new Vector2(r.anchoredPosition.x,0);
+        } else if(AccessibilityValue(t)) {
+            var pill=(RectTransform)r.parent;
+            // Keep the visual centre fixed even for left-pivoted backgrounds.
+            float extra=228f-pill.rect.width;
+            if(extra>0) {
+                pill.sizeDelta+=new Vector2(extra,0);
+                pill.anchoredPosition+=new Vector2(extra*(pill.pivot.x-0.5f)*pill.localScale.x,0);
+            }
+            // The text stretches across the background, including the pink rim.
+            r.sizeDelta=new Vector2(-60,-32);
+        }
+    }
     static void AdjustEffects(Text t) {
         bool skip=t.name=="Skip Cutscene";
         if(skip) {
@@ -280,6 +306,7 @@ public sealed class RhellRU : BaseUnityPlugin {
             foreach(var root in sc.GetRootGameObjects()) {
                 foreach(var t in root.GetComponentsInChildren<Text>(true)) {
                     if(t.name=="ActionBindingText") continue;
+                    FitBookText(t);
                     var s=Lookup(t.text,t.isActiveAndEnabled?t.name:null);
                     if(s!=t.text) { Style(t); t.text=s; n++; }
                 }
@@ -335,11 +362,32 @@ public sealed class RhellRU : BaseUnityPlugin {
         }
         log.LogInfo("Menu layout: labels="+checkedLabels+"; truncated="+truncated);
     }
-    // Optional one-shot check on a temporary, offscreen text object. No game state is advanced.
+    static void CheckBookText(Scene scene) {
+        using(var g=new TextGenerator()) {
+            foreach(var root in scene.GetRootGameObjects())
+            foreach(var t in root.GetComponentsInChildren<Text>(true)) {
+                bool sage=SageHeading(t);
+                if(!sage && !AccessibilityValue(t)) continue;
+                var rect=t.rectTransform.rect;
+                var settings=t.GetGenerationSettings(rect.size);
+                settings.font=menu;
+                string value=sage?t.text:Lookup("off");
+                switch(t.transform.parent.parent.name) {
+                    case "Ui  Accessibility D": value=Lookup("light"); break;
+                    case "Ui  Accessibility G": value=Lookup("normal"); break;
+                    case "Ui  Accessibility B": value=Lookup("Mild"); break;
+                }
+                bool fit=g.Populate(value,settings) && g.lineCount==1 && g.characterCountVisible>=value.Length;
+                log.LogInfo("Book layout "+value+" "+rect.size+" size="+g.fontSizeUsedForBestFit+" fit="+fit);
+            }
+        }
+    }
+    // Optional one-shot checks. No game state is advanced.
     static void CheckRender(Scene scene) {
         test=false;
         Missing.Check();
         CheckMenu(scene);
+        CheckBookText(scene);
         if(HasDialogueText(" <color=#000000>[[...]]</color>") || !HasDialogueText("Да!") || !HasDialogueText("Hi"))
             log.LogError("Dialogue text filter failed");
         int names=0,descriptions=0;

@@ -13,7 +13,7 @@ if($LASTEXITCODE){throw 'Compile failed'}
 # Package only the selected files, even if dist contains old logs or flags.
 $translations=New-Item -ItemType Directory -Force -Path (Join-Path $dest.FullName 'Translations')
 Add-Type -AssemblyName System.IO.Compression.FileSystem
-$archive=Join-Path $PSScriptRoot 'dist\RhellRU-0.4.3-plugin.zip'
+$archive=Join-Path $PSScriptRoot 'dist\RhellRU-0.4.4-plugin.zip'
 $temp=Join-Path $PSScriptRoot ('dist\'+[guid]::NewGuid()+'.zip')
 $zip=[IO.Compression.ZipFile]::Open($temp,'Create')
 try {
