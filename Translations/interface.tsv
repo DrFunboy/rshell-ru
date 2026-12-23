@@ -55,7 +55,7 @@ Remove all automatons and area bubbles placed by the player	Убирает вс�
 secrets discovered:	Найдено секретов
 Tools	Инструменты
 Camera	Камера
-Building a nest	Построить гнездо
+Building a nest	Обустраиваем гнёздышко
 Left Trigger	Левый курок
 map	Карта
 PushingBlock	Подвижный блок
@@ -84,7 +84,7 @@ Right Bumper	Правый бампер
 Press to select a rune from the magical book. You can combine up to five runes for a spell. The more runes you use, the stronger the effect!	Нажмите, чтобы выбрать руну из книги. В заклинании можно сочетать до пяти рун.\nЧем больше рун, тем сильнее эффект!
 open spell book	Открыть книгу
 Movement	Движение
-Weird doorways under the sea	Странные двери под морем
+Weird doorways under the sea	Странные двери под водой
 rune menu opening speed	Скорость меню рун
 you got a	Получено
 UI Sort	Сортировка
@@ -93,7 +93,7 @@ controls	Управление
 Collecting all these new runes has given you an idea! Press to open up the rune combo menu.	Сколько новых рун! У вас появилась идея. Нажмите, чтобы открыть меню сочетаний.
 Options	Параметры
 Right Trigger	Правый курок
-Something in the volcano	Что-то в вулкане
+Something in the volcano	Что скрывает вулкан?
 Who is the royal sage?	Кто такой Королевский мудрец?
 Special	Особое
 The Royal Sage	Королевский мудрец
@@ -119,10 +119,10 @@ remove extras	Убрать лишнее
 combo page	Страница сочетаний
 dpad navigation in spell book	Крестовина в книге рун
 Substate:	Подрежим:
-Speed:	Скорость:
+Speed:	Скорость
 Momentum:	Импульс:
 State:	Состояние:
-Gravity:	Гравитация:
+Gravity:	Гравитация
 tab right	Вкладка вправо
 effects volume	Звуковые эффекты
 UI Dpad	Крестовина
@@ -139,14 +139,14 @@ You have collected another Memory Gem! Press to cycle between memory gems.	Ещ�
 Now press to cast your saved gems spell.	Теперь нажмите, чтобы применить заклинание из самоцвета.
 camera up	Камера вверх
 This option will disable the Dpad (the ui alternate move input) from being used when inside the rune spellbook menu. This is so that the menu is not accidentally being navigated if the memory gem input buttons are mapped to the Dpad.	Отключает навигацию крестовиной в книге рун.\n\nТак вы не сдвинете курсор случайно, если на крестовину назначены действия с самоцветами памяти.
-Treasure hunter	Охотник за сокровищами
+Treasure hunter	Искатель сокровищ
 Painters Brush	Кисть художника
 menu right	Меню вправо
 Whenever a new rune is collected, unique combinations will be added to this page. Press to select a combination of runes.	С каждой новой руной здесь появляются необычные сочетания. Нажмите, чтобы выбрать сочетание рун.
 Stuck? You can reset an area back to normal from the pause menu	Застряли?\nВ меню паузы можно вернуть зону в исходное состояние.
 combos/sort	Сочетания / порядок
 runes found:	Найдено рун
-Mysterious Body	Таинственное тело
+Mysterious Body	Загадочное тело
 suspended springs with beans	Бобы в Подвесных купальнях
 volcano wing a	Крыло А вулкана
 Having trouble aiming your spells? Hold to make Rhell stand still.	Трудно прицелиться?\n\nУдерживайте кнопку, чтобы Релл стояла на месте.
@@ -159,7 +159,7 @@ Sort: Default	По умолчанию
 important things	Важные вещи
 Mysteries	Загадки
 menu up alt	Меню вверх (доп.)
-Heart Burial	Погребение сердца
+Heart Burial	Похороненное сердце
 Items collected:	Собрано предметов
 Magic Mask	Волшебная маска
 Zoom Out	Отдалить
@@ -197,14 +197,14 @@ Create Randomized File	Создать случайную игру
 start challenges for real	К испытаниям
 Starting Location	Место старта
 Random Start location	Случайный старт
-An old performance	Старое представление
+An old performance	Давнее представление
 Runes	Руны
 beesle will only follow the player	Бисл просто следует за вами.
 Want to move faster? Press while moving to run!	Хотите двигаться быстрее?\nНажмите на ходу, чтобы побежать!
 Sage's Tower	Башня мудреца
 Mild	Слабо
 freecam	Свободная камера
-A hot hot volcano with goo and evil stuff inside. descriptions are usually longer than this, blah blah blah	Горячий вулкан с слизью и злом внутри. Описания обычно длиннее, чем это, бла-бла-бла.
+A hot hot volcano with goo and evil stuff inside. descriptions are usually longer than this, blah blah blah	Очень-очень горячий вулкан. Внутри слизь и всякие гадости. Обычно описания длиннее, бла-бла-бла…
 If you ever get stuck, press to view a hint.	Если застрянете, нажмите, чтобы получить подсказку.
 The quick brown fox jumps over the lazy dog. This is an example of text you may see. Hello! How are you? Isn't this fun to read...	Съешь ещё этих мягких французских булок, да выпей чаю.\nВот так выглядит текст в игре. Привет! Как читается?
 Reduce Flashes	Меньше вспышек
@@ -219,17 +219,17 @@ Story	История
 cash	Деньги
 ui size	Размер интерфейса
 remove rune	Убрать руну
-Heated Music	Горячая музыка
+Heated Music	Огненная музыка
 System	Система
-Sprinting:	Спринт:
+Sprinting:	Бег
 move up	Движение вверх
 music volume	Музыка
 tab left	Вкладка влево
 audio	Звук
-Painter on the mountains	Художник на горах
+Painter on the mountains	Художник в горах
 beesle will hint at puzzle solutions and walk towards important things.	Бисл подсказывает решения головоломок и показывает путь к важным местам.
 To Try Again	Попробовать снова
-Interactable:	Взаимодействующий:
+Interactable:	Объект действия
 border style	Стиль рамки
 master volume	Общая громкость
 combos	Сочетания
@@ -252,7 +252,7 @@ background loading	Фоновая загрузка
 menu left alt	Меню влево (доп.)
 complete	Пройдено
 A magical book might be your key to escaping. Try to open the book.	Волшебная книга поможет вам выбраться.\nПопробуйте открыть её.
-Joyful jester?	Веселый шут?
+Joyful jester?	Весёлый шут?
 Zoom In	Приблизить
 reset area	Сбросить зону
 Try adjusting the camera! Move the camera up to see who is snoring	Попробуйте подвигать камеру!\nПоднимите её, чтобы увидеть, кто храпит.
@@ -269,7 +269,7 @@ Hide Ui	Скрыть интерфейс
 menu left	Меню влево
 hint	Подсказка
 dyslexic font	Шрифт при дислексии
-traveling to forest ruins	Путешествие в лесные руины
+traveling to forest ruins	Путь к лесным руинам
 That was until one day.	Но однажды всё изменилось.
 Strangers. Acquaintances. Neighbours. Friends. Parents. Lovers.	Незнакомцы. Знакомые. Соседи. Друзья. Родители. Любимые.
 One by one, day by day, people began to disappear.	День за днём, один за другим люди стали исчезать.

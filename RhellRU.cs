@@ -10,7 +10,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-[BepInPlugin("local.rhell.demo.ru","Rhell RU Demo","0.2.0")]
+[BepInPlugin("local.rhell.demo.ru","Rhell RU Demo","0.3.0")]
 [BepInProcess("Rhell.exe")]
 public sealed class RhellRU : BaseUnityPlugin {
     static readonly Dictionary<string,string> map = new Dictionary<string,string>(StringComparer.OrdinalIgnoreCase);
@@ -231,6 +231,8 @@ public sealed class RhellRU : BaseUnityPlugin {
         }
         if(!box || !box.dialogueBox) {log.LogWarning("Missing dialogue UI");return;}
         Feed(box,samples);
+        // Check scene dialogues through the hook, then all translations (including other scenes).
+        var lines=samples.ConvertAll(s=>s.dialogue);
         var go=new GameObject("RU test",typeof(RectTransform),typeof(Canvas));
         try {
             var child=new GameObject("sample",typeof(RectTransform));
@@ -238,19 +240,23 @@ public sealed class RhellRU : BaseUnityPlugin {
             var tmp=child.AddComponent<TextMeshProUGUI>();
             tmp.font=box.dialogueBox.font;
             tmp.rectTransform.sizeDelta=new Vector2(1500,800);
-            int total=0,bad=0,expected=0;
-            foreach(var s in samples) {
-                expected+=cyr.Matches(s.dialogue).Count;
-                tmp.text=s.dialogue.Replace("[","").Replace("]","");
-                tmp.ForceMeshUpdate(true,true);
-                for(int i=0;i<tmp.textInfo.characterCount;i++) {
-                    var c=tmp.textInfo.characterInfo[i];
-                    if(alphabet.IndexOf(c.character)<0) continue;
-                    total++;
-                    if(!c.isVisible || c.textElement==null || c.textElement.unicode!=c.character) bad++;
-                }
-            }
-            log.LogInfo("Render test: "+samples.Count+" lines, "+total+"/"+expected+" Cyrillic glyphs, errors="+bad);
+            CheckGlyphs(tmp,lines,"Render test");
+            CheckGlyphs(tmp,map.Values,"Dictionary render test");
         } finally {go.SetActive(false); Destroy(go);}
+    }
+    static void CheckGlyphs(TextMeshProUGUI tmp,ICollection<string> lines,string label) {
+        int total=0,bad=0,expected=0;
+        foreach(var line in lines) {
+            expected+=cyr.Matches(line).Count;
+            tmp.text=line.Replace("[","").Replace("]","");
+            tmp.ForceMeshUpdate(true,true);
+            for(int i=0;i<tmp.textInfo.characterCount;i++) {
+                var c=tmp.textInfo.characterInfo[i];
+                if(alphabet.IndexOf(c.character)<0) continue;
+                total++;
+                if(!c.isVisible || c.textElement==null || c.textElement.unicode!=c.character) bad++;
+            }
+        }
+        log.LogInfo(label+": "+lines.Count+" lines, "+total+"/"+expected+" Cyrillic glyphs, errors="+bad);
     }
 }
