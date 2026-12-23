@@ -6,6 +6,9 @@ $core=Join-Path $Game 'BepInEx\core'
 $m=Join-Path $game 'Rhell_Data\Managed'
 $refs= 'mscorlib','System','System.Core','netstandard','UnityEngine','UnityEngine.UI','UnityEngine.CoreModule','UnityEngine.TextRenderingModule','UnityEngine.TextCoreModule','UnityEngine.UIModule','UnityEngine.IMGUIModule','Unity.TextMeshPro','Assembly-CSharp' | ForEach-Object { "/r:$m\$_.dll" }
 $refs+="/r:$m\UnityEngine.AssetBundleModule.dll"
+$refs+="/r:$m\UnityEngine.ImageConversionModule.dll"
+$refs+="/resource:Title\Press.png,Press.png"
+$refs+="/resource:Title\Subtitle.png,Subtitle.png"
 $dest=New-Item -ItemType Directory -Force -Path 'dist\BepInEx\plugins\RhellRU'
 $dll=Join-Path $dest.FullName 'RhellRU.dll'
 & 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe' /nologo /target:library /noconfig /nostdlib /codepage:65001 /optimize+ "/out:$dll" @refs "/r:$core\BepInEx.dll" "/r:$core\0Harmony.dll" RhellRU.cs Missing.cs

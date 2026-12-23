@@ -308,6 +308,33 @@ public sealed class RhellRU : BaseUnityPlugin {
         }
         log.LogInfo("Dialogue RU "+n+"/"+spoken+"; non-text="+(__0.Count-spoken));
     }
+    static Sprite pressSprite, subtitleSprite;
+    static Sprite TitleSprite(string name) {
+        using(var stream=typeof(RhellRU).Assembly.GetManifestResourceStream(name+".png"))
+        using(var reader=new BinaryReader(stream)) {
+            var tex=new Texture2D(2,2,TextureFormat.RGBA32,false);
+            if(!tex.LoadImage(reader.ReadBytes((int)stream.Length),true)) {
+                Destroy(tex);
+                throw new InvalidDataException(name);
+            }
+            tex.wrapMode=TextureWrapMode.Clamp;
+            var sprite=Sprite.Create(tex,new Rect(0,0,tex.width,tex.height),new Vector2(.5f,.5f),200);
+            sprite.name="RhellRU "+name;
+            return sprite;
+        }
+    }
+    static void Title(GameObject root) {
+        foreach(var img in root.GetComponentsInChildren<Image>(true)) {
+            bool press=img.name=="Press Img";
+            if(!press && !(img.name=="Subheader" && img.transform.parent && img.transform.parent.name=="MainMenu Logo")) continue;
+            try {
+                if(press && !pressSprite) pressSprite=TitleSprite("Press");
+                if(!press && !subtitleSprite) subtitleSprite=TitleSprite("Subtitle");
+                img.overrideSprite=press?pressSprite:subtitleSprite;
+                log.LogInfo("Title: "+img.overrideSprite.name);
+            } catch(Exception e) { log.LogWarning("Title: "+e.Message); }
+        }
+    }
     static void Loaded(Scene sc,LoadSceneMode mode) {
         if(!ready && sc.buildIndex!=1 && sc.buildIndex!=3) return;
         try {
@@ -316,6 +343,7 @@ public sealed class RhellRU : BaseUnityPlugin {
             ready=true;
             int n=0,m=0,matched=0;
             foreach(var root in sc.GetRootGameObjects()) {
+                if(sc.buildIndex==1) Title(root);
                 foreach(var t in root.GetComponentsInChildren<Text>(true)) {
                     if(t.name=="ActionBindingText") continue;
                     FitBookText(t);
