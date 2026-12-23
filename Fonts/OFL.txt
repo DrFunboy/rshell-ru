@@ -2,7 +2,7 @@ M PLUS Rounded 1c Bold
 Copyright 2016 The Rounded M+ Project Authors.
 https://github.com/google/fonts/tree/main/ofl/mplusrounded1c
 
-Balsamiq Sans Bold
+Balsamiq Sans Regular
 Copyright 2011 The Balsamiq Sans Project Authors (https://github.com/balsamiq/balsamiqsans)
 
 Nunito ExtraBold (static instance generated at wght=800 with fontTools)

@@ -10,7 +10,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-[BepInPlugin("local.rhell.demo.ru","Rhell RU Demo","0.4.2")]
+[BepInPlugin("local.rhell.demo.ru","Rhell RU Demo","0.4.3")]
 [BepInProcess("Rhell.exe")]
 public sealed class RhellRU : BaseUnityPlugin {
     static readonly Dictionary<string,string> map = new Dictionary<string,string>(StringComparer.OrdinalIgnoreCase);
@@ -139,6 +139,10 @@ public sealed class RhellRU : BaseUnityPlugin {
             face.hideFlags=HideFlags.HideAndDontSave;
             var asset=TMP_FontAsset.CreateFontAsset(face);
             asset.name=name+" RU";
+            if(name=="BalsamiqSans-Regular") {
+                asset.boldStyle=0;
+                asset.italicStyle=14;
+            }
             asset.hideFlags=asset.material.hideFlags=asset.atlasTexture.hideFlags=HideFlags.HideAndDontSave;
             string missing;
             if(!asset.TryAddCharacters(alphabet+"…«»—–",out missing))
@@ -172,7 +176,7 @@ public sealed class RhellRU : BaseUnityPlugin {
         log.LogInfo("Font "+ui.name+"; UI+TMP Cyrillic "+count+"/66; missing="+missing);
         fontPack=AssetBundle.LoadFromFile(Path.Combine(folder,"Fonts","rhellru.bundle"));
         menu=LoadFace("MPLUSRounded1c-Bold",out menuSdf);
-        dialogue=LoadFace("BalsamiqSans-Bold",out dialogueSdf);
+        dialogue=LoadFace("BalsamiqSans-Regular",out dialogueSdf);
         journal=LoadFace("Nunito-ExtraBold",out journalSdf);
     }
     static void Style(Text t) {
@@ -182,11 +186,37 @@ public sealed class RhellRU : BaseUnityPlugin {
         string name=face?face.name:"";
         var target=face==journal || name.StartsWith("Ui_Font_01") || name.Contains("Vanilla") ? journal :
             face==dialogue || name.Contains("Kronika") ? dialogue : menu;
-        if(face!=target) t.font=target;
+        if(face!=target) {
+            t.font=target;
+            AdjustEffects(t);
+        }
         if(t.fontSize>=10 && !t.resizeTextForBestFit && t.rectTransform.rect.width>0 && t.rectTransform.rect.height>0) {
             t.resizeTextMaxSize=t.fontSize;
             t.resizeTextMinSize=Math.Max(8,t.fontSize*2/3);
             t.resizeTextForBestFit=true;
+        }
+    }
+    static void AdjustEffects(Text t) {
+        bool skip=t.name=="Skip Cutscene";
+        if(skip) {
+            // Keep the text above the rotating 150-unit hold indicator and inside 4:3.
+            var r=t.rectTransform;
+            r.anchoredPosition=new Vector2(45,116);
+            r.sizeDelta=new Vector2(216,54);
+            r.localRotation=Quaternion.Inverse(r.parent.localRotation);
+            t.alignment=TextAnchor.MiddleCenter;
+            t.resizeTextMaxSize=36;
+            t.resizeTextMinSize=18;
+        }
+        var outline=t.GetComponent<Outline>();
+        foreach(var effect in t.GetComponents<Shadow>()) {
+            if(effect is Outline) {
+                float limit=skip?1.35f:t.resizeTextMaxSize<=40?1.0f:1.55f;
+                var d=effect.effectDistance;
+                effect.effectDistance=new Vector2(Mathf.Clamp(d.x,-limit,limit),Mathf.Clamp(d.y,-limit,limit));
+            } else if(outline && outline.enabled) {
+                effect.enabled=false;
+            }
         }
     }
     static void Support(TMP_Text t) {
@@ -197,6 +227,8 @@ public sealed class RhellRU : BaseUnityPlugin {
         string name=font.name;
         var target=name.StartsWith("Dialogue") || font.faceInfo.familyName=="Kronika" ? dialogueSdf :
             name.StartsWith("Ui_Font_02") || font.faceInfo.familyName=="Ubuntu-Title" ? menuSdf : journalSdf;
+        if(target==dialogueSdf && dialogueSdf!=ru && (t.fontStyle & FontStyles.Bold)!=0)
+            t.fontStyle &= ~FontStyles.Bold;
         if(font.fallbackFontAssetTable==null) font.fallbackFontAssetTable=new List<TMP_FontAsset>();
         if(!font.fallbackFontAssetTable.Contains(target)) {
             font.fallbackFontAssetTable.Insert(0,target);
