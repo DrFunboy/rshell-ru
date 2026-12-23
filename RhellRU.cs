@@ -10,7 +10,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-[BepInPlugin("local.rhell.demo.ru","Rhell RU Demo","0.4.0")]
+[BepInPlugin("local.rhell.demo.ru","Rhell RU Demo","0.4.1")]
 [BepInProcess("Rhell.exe")]
 public sealed class RhellRU : BaseUnityPlugin {
     static readonly Dictionary<string,string> map = new Dictionary<string,string>(StringComparer.OrdinalIgnoreCase);
@@ -19,6 +19,8 @@ public sealed class RhellRU : BaseUnityPlugin {
     const string alphabet = "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдеёжзийклмнопрстуфхцчшщъыьэюя";
     static Font ui;
     static TMP_FontAsset ru;
+    static Font menu, dialogue, journal;
+    static TMP_FontAsset menuSdf, dialogueSdf, journalSdf;
     static BepInEx.Logging.ManualLogSource log;
     static bool ready, test;
     static string folder;
@@ -115,6 +117,34 @@ public sealed class RhellRU : BaseUnityPlugin {
                 if(summary!=null) summary.storyTxt=Lookup(summary.storyTxt,"Journal");
         }
     }
+    static Font LoadFace(string name,out TMP_FontAsset sdf) {
+        sdf=ru;
+        try {
+            var face=fontPack.LoadAsset<Font>("assets/"+name.ToLowerInvariant()+".ttf");
+            if(!face) throw new InvalidDataException(name);
+            if(!face.material) face.material=new Material(ui.material);
+            face.RequestCharactersInTexture(alphabet,24,FontStyle.Normal);
+            log.LogInfo(name+" dynamic="+face.dynamic+" family="+string.Join(", ",face.fontNames)+" ascent="+face.ascent);
+            foreach(char ch in alphabet)
+                if(!face.HasCharacter(ch)) throw new InvalidDataException("Missing "+ch);
+            log.LogInfo(name+" loaded: "+string.Join(", ",face.fontNames));
+            face.name=name;
+            face.hideFlags=HideFlags.HideAndDontSave;
+            var asset=TMP_FontAsset.CreateFontAsset(face);
+            asset.name=name+" RU";
+            asset.hideFlags=asset.material.hideFlags=asset.atlasTexture.hideFlags=HideFlags.HideAndDontSave;
+            string missing;
+            if(!asset.TryAddCharacters(alphabet+"…«»—–",out missing))
+                throw new InvalidDataException("TMP missing "+missing);
+            asset.fallbackFontAssetTable=new List<TMP_FontAsset>{ru};
+            sdf=asset;
+            return face;
+        } catch(Exception e) {
+            log.LogWarning(name+" unavailable, using Roboto: "+e.Message);
+            return ui;
+        }
+    }
+    static AssetBundle fontPack;
     static void Fonts() {
         if(ui && ru && ru.material && ru.atlasTexture) return;
         ui=null;
@@ -133,11 +163,19 @@ public sealed class RhellRU : BaseUnityPlugin {
         int count=0;
         foreach(char ch in alphabet) if(ui.HasCharacter(ch) && ru.HasCharacter(ch)) count++;
         log.LogInfo("Font "+ui.name+"; UI+TMP Cyrillic "+count+"/66; missing="+missing);
+        fontPack=AssetBundle.LoadFromFile(Path.Combine(folder,"Fonts","rhellru.bundle"));
+        menu=LoadFace("MPLUSRounded1c-Bold",out menuSdf);
+        dialogue=LoadFace("BalsamiqSans-Bold",out dialogueSdf);
+        journal=LoadFace("Nunito-ExtraBold",out journalSdf);
     }
     static void Style(Text t) {
         if(!ui) Fonts();
         if(!ui) return;
-        if(t.font!=ui) t.font=ui;
+        var face=t.font;
+        string name=face?face.name:"";
+        var target=face==journal || name.StartsWith("Ui_Font_01") || name.Contains("Vanilla") ? journal :
+            face==dialogue || name.Contains("Kronika") ? dialogue : menu;
+        if(face!=target) t.font=target;
         if(t.fontSize>=10 && !t.resizeTextForBestFit && t.rectTransform.rect.width>0 && t.rectTransform.rect.height>0) {
             t.resizeTextMaxSize=t.fontSize;
             t.resizeTextMinSize=Math.Max(8,t.fontSize*2/3);
@@ -148,9 +186,15 @@ public sealed class RhellRU : BaseUnityPlugin {
         if(!ru) Fonts();
         if(!ru) return;
         var font=t.font;
-        if(!font || font==ru) return;
+        if(!font || font==ru || font==menuSdf || font==journalSdf || font==dialogueSdf) return;
+        string name=font.name;
+        var target=name.StartsWith("Dialogue") || font.faceInfo.familyName=="Kronika" ? dialogueSdf :
+            name.StartsWith("Ui_Font_02") || font.faceInfo.familyName=="Ubuntu-Title" ? menuSdf : journalSdf;
         if(font.fallbackFontAssetTable==null) font.fallbackFontAssetTable=new List<TMP_FontAsset>();
-        if(!font.fallbackFontAssetTable.Contains(ru)) font.fallbackFontAssetTable.Insert(0,ru);
+        if(!font.fallbackFontAssetTable.Contains(target)) {
+            font.fallbackFontAssetTable.Insert(0,target);
+            if(test) log.LogInfo("TMP "+name+" -> "+target.name);
+        }
     }
     static void Legacy(Text __instance,ref string __0) {
         if(!ready || string.IsNullOrEmpty(__0) || __instance.name=="ActionBindingText") return;
