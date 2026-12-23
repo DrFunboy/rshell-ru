@@ -1,4 +1,4 @@
-param([string]$Game='G:\SteamLibrary\steamapps\common\Rhell Demo')
+param([string]$Game='G:\SteamLibrary\steamapps\common\Rhell')
 $ErrorActionPreference='Stop'
 Set-Location $PSScriptRoot
 & .\check.ps1
@@ -13,7 +13,7 @@ if($LASTEXITCODE){throw 'Compile failed'}
 # Package only the selected files, even if dist contains old logs or flags.
 $translations=New-Item -ItemType Directory -Force -Path (Join-Path $dest.FullName 'Translations')
 Add-Type -AssemblyName System.IO.Compression.FileSystem
-$archive=Join-Path $PSScriptRoot 'dist\RhellRU-0.4.5-plugin.zip'
+$archive=Join-Path $PSScriptRoot 'dist\RhellRU-1.0.0-plugin.zip'
 $temp=Join-Path $PSScriptRoot ('dist\'+[guid]::NewGuid()+'.zip')
 $zip=[IO.Compression.ZipFile]::Open($temp,'Create')
 try {

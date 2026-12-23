@@ -10,7 +10,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-[BepInPlugin("local.rhell.demo.ru","Rhell RU Demo","0.4.5")]
+[BepInPlugin("local.rhell.ru","Rhell RU","1.0.0")]
 [BepInProcess("Rhell.exe")]
 public sealed class RhellRU : BaseUnityPlugin {
     static readonly Dictionary<string,string> map = new Dictionary<string,string>(StringComparer.OrdinalIgnoreCase);
@@ -38,7 +38,7 @@ public sealed class RhellRU : BaseUnityPlugin {
             }
         }
         Missing.Init(folder,Logger);
-        var h=new Harmony("local.rhell.demo.ru");
+        var h=new Harmony("local.rhell.ru");
         h.Patch(AccessTools.Method(typeof(UIItemPickup),"FillUiInfo"),prefix:new HarmonyMethod(typeof(RhellRU),"Pickup"));
         h.Patch(AccessTools.Method(typeof(UiStoryCtrl),"Setup"),prefix:new HarmonyMethod(typeof(RhellRU),"Story"));
         h.Patch(AccessTools.Method(typeof(UISelectableSpell),"GetTitle"),postfix:new HarmonyMethod(typeof(RhellRU),"Spell"));
@@ -56,11 +56,19 @@ public sealed class RhellRU : BaseUnityPlugin {
     void OnApplicationQuit() { Missing.Flush(true); }
     static readonly Regex tags=new Regex(@"(<[^>]+>|\[+|\]+)");
     static readonly Regex days=new Regex(@"^(\d+) days!?$",RegexOptions.IgnoreCase);
+    // The final thank-you is four separate objects. Its words are not general translations.
+    static bool CreditWord(string key) {
+        return key.Equals("you",StringComparison.OrdinalIgnoreCase) ||
+            key.Equals("for",StringComparison.OrdinalIgnoreCase) ||
+            key.Equals("thank",StringComparison.OrdinalIgnoreCase) ||
+            key.Equals("playing!",StringComparison.OrdinalIgnoreCase);
+    }
     static string Lookup(string s,string context=null) {
         if(string.IsNullOrEmpty(s)) return s;
         string result;
-        if(map.TryGetValue(s,out result)) return result;
+        if(map.TryGetValue(s,out result) && !CreditWord(s)) return result;
         var key=s.IndexOfAny(whitespace)<0?s:spaces.Replace(s," ").Trim();
+        if(CreditWord(key) && !string.Equals(context,"text "+key.TrimEnd('!'),StringComparison.OrdinalIgnoreCase)) return s;
         if(map.TryGetValue(key,out result)) return result;
         if(key=="TODAY!") return "СЕГОДНЯ!";
         if(key.EndsWith("days!",StringComparison.OrdinalIgnoreCase) || key.EndsWith("days",StringComparison.OrdinalIgnoreCase)) {
@@ -78,7 +86,7 @@ public sealed class RhellRU : BaseUnityPlugin {
             for(int i=0;i<bits.Length;i+=2) {
                 string piece=bits[i], clean=spaces.Replace(piece," ").Trim();
                 if(clean.Length==0) continue;
-                if(map.TryGetValue(clean,out result))
+                if(!CreditWord(clean) && map.TryGetValue(clean,out result))
                     bits[i]=piece.Substring(0,piece.Length-piece.TrimStart().Length)+result+piece.Substring(piece.TrimEnd().Length);
                 else if(context!=null) Missing.Record(context,clean);
             }
@@ -316,7 +324,7 @@ public sealed class RhellRU : BaseUnityPlugin {
                 }
                 foreach(var t in root.GetComponentsInChildren<TMP_Text>(true)) {
                     Support(t);
-                    var s=Lookup(t.text,t.isActiveAndEnabled?t.name:null);
+                    var s=Lookup(t.text,t.isActiveAndEnabled || t.name.StartsWith("text ",StringComparison.Ordinal)?t.name:null);
                     if(s!=t.text) {t.text=s;m++;}
                 }
                 foreach(var d in root.GetComponentsInChildren<InteractDialogue>(true)) {
@@ -400,6 +408,10 @@ public sealed class RhellRU : BaseUnityPlugin {
     static void CheckRender(Scene scene) {
         test=false;
         Missing.Check();
+        foreach(string word in new[]{"Thank","you","for","playing!"}) {
+            if(Lookup(word,"Dialogue")!=word || !cyr.IsMatch(Lookup(word,"text "+word.TrimEnd('!'))))
+                log.LogError("Credit context failed: "+word);
+        }
         CheckMenu(scene);
         CheckBookText(scene);
         if(HasDialogueText(" <color=#000000>[[...]]</color>") || !HasDialogueText("Да!") || !HasDialogueText("Hi"))

@@ -20,4 +20,9 @@ foreach($name in 'dialogues','hints','interface','items','journal','map','spells
 foreach($key in 'Push','Twist','Coin','you got a','you learnt','Fascinating, fascinating!','Hey kid, you know where the library is?','Oh boo hoo!!! Booooo hoo! Woe is me.','Start Game'){
     if(!$rows.ContainsKey($key)){throw "Missing $key"}
 }
+foreach($key in 'Ending A:','Ending b:','Ending c:','Thank','you','for','playing!',
+    'Cast Void','The heart shatters.','The world was saved.',
+    'Looks easy. I just need to step on that button.'){
+    if(!$rows.ContainsKey($key)){throw "Missing full game key: $key"}
+}
 Write-Output "Validated $($rows.Count) entries"
