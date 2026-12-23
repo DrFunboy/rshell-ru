@@ -10,7 +10,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-[BepInPlugin("local.rhell.demo.ru","Rhell RU Demo","0.4.1")]
+[BepInPlugin("local.rhell.demo.ru","Rhell RU Demo","0.4.2")]
 [BepInProcess("Rhell.exe")]
 public sealed class RhellRU : BaseUnityPlugin {
     static readonly Dictionary<string,string> map = new Dictionary<string,string>(StringComparer.OrdinalIgnoreCase);
@@ -122,8 +122,15 @@ public sealed class RhellRU : BaseUnityPlugin {
         try {
             var face=fontPack.LoadAsset<Font>("assets/"+name.ToLowerInvariant()+".ttf");
             if(!face) throw new InvalidDataException(name);
-            if(!face.material) face.material=new Material(ui.material);
+            // A cloned Roboto material also carries its atlas, whose UVs belong to Roboto.
+            if(!face.material) face.material=new Material(ui.material.shader);
+            face.material.mainTexture=fontPack.LoadAsset<Texture2D>("assets/"+name.ToLowerInvariant()+".atlas");
+            face.material.hideFlags=HideFlags.HideAndDontSave;
             face.RequestCharactersInTexture(alphabet,24,FontStyle.Normal);
+            var atlas=face.material.mainTexture;
+            if(!atlas || atlas.width==0 || atlas==ui.material.mainTexture)
+                throw new InvalidDataException("No independent UI atlas");
+            log.LogInfo(name+" atlas="+atlas.GetInstanceID()+" "+atlas.width+"x"+atlas.height);
             log.LogInfo(name+" dynamic="+face.dynamic+" family="+string.Join(", ",face.fontNames)+" ascent="+face.ascent);
             foreach(char ch in alphabet)
                 if(!face.HasCharacter(ch)) throw new InvalidDataException("Missing "+ch);
