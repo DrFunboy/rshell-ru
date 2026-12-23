@@ -10,7 +10,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-[BepInPlugin("local.rhell.demo.ru","Rhell RU Demo","0.1.0")]
+[BepInPlugin("local.rhell.demo.ru","Rhell RU Demo","0.2.0")]
 [BepInProcess("Rhell.exe")]
 public sealed class RhellRU : BaseUnityPlugin {
     static readonly Dictionary<string,string> map = new Dictionary<string,string>(StringComparer.OrdinalIgnoreCase);
@@ -21,29 +21,99 @@ public sealed class RhellRU : BaseUnityPlugin {
     static TMP_FontAsset ru;
     static BepInEx.Logging.ManualLogSource log;
     static bool ready, test;
+    static string folder;
     static readonly char[] whitespace = {' ','\t','\n','\r'};
     void Awake() {
         log = Logger;
-        test = File.Exists(Path.Combine(Path.GetDirectoryName(Info.Location),"check-render.flag"));
-        foreach (var row in File.ReadAllLines(Path.Combine(Path.GetDirectoryName(Info.Location),"ru.tsv"),Encoding.UTF8)) {
-            if(row.Length==0) continue;
-            var pair=row.Split('\t');
-            map.Add(pair[0],pair[1].Replace("\\n","\n"));
+        folder=Path.GetDirectoryName(Info.Location);
+        test = File.Exists(Path.Combine(folder,"check-render.flag"));
+        foreach (var path in Directory.GetFiles(Path.Combine(folder,"Translations"),"*.tsv")) {
+            foreach(var row in File.ReadAllLines(path,Encoding.UTF8)) {
+                if(row.Length==0) continue;
+                var pair=row.Split('\t');
+                if(pair.Length!=2 || pair[1].Length==0) throw new InvalidDataException(path);
+                map.Add(pair[0],pair[1].Replace("\\n","\n"));
+            }
         }
+        Missing.Init(folder,Logger);
         var h=new Harmony("local.rhell.demo.ru");
+        h.Patch(AccessTools.Method(typeof(UIItemPickup),"FillUiInfo"),prefix:new HarmonyMethod(typeof(RhellRU),"Pickup"));
+        h.Patch(AccessTools.Method(typeof(UiStoryCtrl),"Setup"),prefix:new HarmonyMethod(typeof(RhellRU),"Story"));
+        h.Patch(AccessTools.Method(typeof(UISelectableSpell),"GetTitle"),postfix:new HarmonyMethod(typeof(RhellRU),"Spell"));
+        h.Patch(AccessTools.Method(typeof(UISelectableSpell),"GetDescription"),postfix:new HarmonyMethod(typeof(RhellRU),"Spell"));
         h.Patch(AccessTools.Method(typeof(DialogueUI),"FeedDialouge"),prefix:new HarmonyMethod(typeof(RhellRU),"Feed"));
         h.Patch(AccessTools.PropertySetter(typeof(Text),"text"),prefix:new HarmonyMethod(typeof(RhellRU),"Legacy"));
         h.Patch(AccessTools.PropertySetter(typeof(TMP_Text),"text"),prefix:new HarmonyMethod(typeof(RhellRU),"Modern"));
+        h.Patch(AccessTools.Method(typeof(Text),"OnEnable"),postfix:new HarmonyMethod(typeof(RhellRU),"Shown"));
+        h.Patch(AccessTools.Method(typeof(TextMeshProUGUI),"OnEnable"),postfix:new HarmonyMethod(typeof(RhellRU),"Shown"));
         h.Patch(AccessTools.Method(typeof(DyslexicFontSetter),"SetFont"),postfix:new HarmonyMethod(typeof(RhellRU),"Restore"));
         SceneManager.sceneLoaded+=Loaded;
         log.LogInfo("RU dictionary: "+map.Count+"; hooks active");
     }
-    static string Lookup(string s) {
-        if(string.IsNullOrEmpty(s) || s.Length>2048) return s;
+    void LateUpdate() { Missing.Flush(false); }
+    void OnApplicationQuit() { Missing.Flush(true); }
+    static readonly Regex tags=new Regex(@"(<[^>]+>|\[+|\]+)");
+    static readonly Regex days=new Regex(@"^(\d+) days!?$",RegexOptions.IgnoreCase);
+    static string Lookup(string s,string context=null) {
+        if(string.IsNullOrEmpty(s)) return s;
         string result;
         if(map.TryGetValue(s,out result)) return result;
-        if(s.IndexOfAny(whitespace)<0) return s;
-        return map.TryGetValue(spaces.Replace(s," ").Trim(),out result)?result:s;
+        var key=s.IndexOfAny(whitespace)<0?s:spaces.Replace(s," ").Trim();
+        if(map.TryGetValue(key,out result)) return result;
+        if(key=="TODAY!") return "СЕГОДНЯ!";
+        if(key.EndsWith("days!",StringComparison.OrdinalIgnoreCase) || key.EndsWith("days",StringComparison.OrdinalIgnoreCase)) {
+            int n;
+            if(int.TryParse(days.Match(key).Groups[1].Value,out n))
+                return n+(n%100>=11 && n%100<=14?" дней":n%10==1?" день":n%10>=2 && n%10<=4?" дня":" дней");
+        }
+        const string broken="...but it broke in your hands.";
+        if(key.EndsWith(broken,StringComparison.OrdinalIgnoreCase)) return "Ой… Предмет рассыпался у вас в руках.";
+        if(key.StartsWith("Slot ",StringComparison.Ordinal) || key.StartsWith("Custom Slot ",StringComparison.Ordinal))
+            return key.Replace("Custom Slot ","Своя игра ").Replace("Slot ","Ячейка ");
+        // Keep inline colours, pause markers, and user input icons intact.
+        if(key.Contains("<") || key.Contains("[")) {
+            var bits=tags.Split(s);
+            for(int i=0;i<bits.Length;i+=2) {
+                string piece=bits[i], clean=spaces.Replace(piece," ").Trim();
+                if(clean.Length==0) continue;
+                if(map.TryGetValue(clean,out result))
+                    bits[i]=piece.Substring(0,piece.Length-piece.TrimStart().Length)+result+piece.Substring(piece.TrimEnd().Length);
+                else if(context!=null) Missing.Record(context,clean);
+            }
+            return string.Concat(bits);
+        }
+        if(context!=null) Missing.Record(context,key);
+        return s;
+    }
+    static void Spell(ref string __result) {
+        if(ready) __result=Lookup(__result,"Spell");
+    }
+    static void Shown(Component __instance) {
+        if(!ready || __instance.name=="ActionBindingText") return;
+        var t=__instance as Text;
+        var p=__instance as TMP_Text;
+        if(!t && !p) return;
+        var s=t?t.text:p.text;
+        if(string.IsNullOrEmpty(s)) return;
+        var value=Lookup(s,__instance.name);
+        if(s!=value) { if(t) t.text=value; else p.text=value; }
+    }
+    static void Pickup(UIItemPickup __instance,ref string __0,ref string __1) {
+        if(!ready) return;
+        __instance.ItemCollectText="Получено: ";
+        __instance.RuneCollectText="Изучена руна: ";
+        __0=Lookup(__0,"Pickup");
+        __1=Lookup(__1,"Item description");
+    }
+    static void Story(UiStoryCtrl __instance) {
+        if(!ready || __instance.Handles==null) return;
+        foreach(var h in __instance.Handles) {
+            if(!h) continue;
+            if(h.storyPoints!=null) foreach(var p in h.storyPoints)
+                if(p) p.StoryText=Lookup(p.StoryText,"Story");
+            if(h.summaries!=null) foreach(var summary in h.summaries)
+                if(summary!=null) summary.storyTxt=Lookup(summary.storyTxt,"Journal");
+        }
     }
     static void Fonts() {
         if(ui && ru && ru.material && ru.atlasTexture) return;
@@ -84,12 +154,12 @@ public sealed class RhellRU : BaseUnityPlugin {
     }
     static void Legacy(Text __instance,ref string __0) {
         if(!ready || string.IsNullOrEmpty(__0) || __instance.name=="ActionBindingText") return;
-        __0=Lookup(__0);
+        __0=Lookup(__0,__instance.name);
         if(cyr.IsMatch(__0)) Style(__instance);
     }
     static void Modern(TMP_Text __instance,ref string __0) {
         if(!ready || string.IsNullOrEmpty(__0)) return;
-        __0=Lookup(__0);
+        __0=Lookup(__0,__instance.name);
         if(cyr.IsMatch(__0)) Support(__instance);
     }
     static void Restore(DyslexicFontSetter __instance) {
@@ -105,7 +175,7 @@ public sealed class RhellRU : BaseUnityPlugin {
         int n=0;
         foreach(var part in __0) {
             if(part==null || string.IsNullOrEmpty(part.dialogue)) continue;
-            part.dialogue=Lookup(part.dialogue);
+            part.dialogue=Lookup(part.dialogue,"Dialogue");
             if(cyr.IsMatch(part.dialogue)) n++;
         }
         log.LogInfo("Dialogue RU "+n+"/"+__0.Count);
@@ -120,12 +190,12 @@ public sealed class RhellRU : BaseUnityPlugin {
             foreach(var root in sc.GetRootGameObjects()) {
                 foreach(var t in root.GetComponentsInChildren<Text>(true)) {
                     if(t.name=="ActionBindingText") continue;
-                    var s=Lookup(t.text);
+                    var s=Lookup(t.text,t.isActiveAndEnabled?t.name:null);
                     if(s!=t.text) { Style(t); t.text=s; n++; }
                 }
                 foreach(var t in root.GetComponentsInChildren<TMP_Text>(true)) {
                     Support(t);
-                    var s=Lookup(t.text);
+                    var s=Lookup(t.text,t.isActiveAndEnabled?t.name:null);
                     if(s!=t.text) {t.text=s;m++;}
                 }
                 foreach(var d in root.GetComponentsInChildren<InteractDialogue>(true)) {
@@ -140,6 +210,16 @@ public sealed class RhellRU : BaseUnityPlugin {
     // Optional one-shot check on a temporary, offscreen text object. No game state is advanced.
     static void CheckRender(Scene scene) {
         test=false;
+        Missing.Check();
+        int names=0,descriptions=0;
+        foreach(var root in scene.GetRootGameObjects()) {
+            foreach(var rune in root.GetComponentsInChildren<UISelectableSpell>(true)) {
+                if(cyr.IsMatch(Lookup(rune.name))) names++;
+                if(!string.IsNullOrEmpty(rune.runeDescription) && cyr.IsMatch(Lookup(rune.runeDescription))) descriptions++;
+            }
+        }
+        log.LogInfo("Rune names="+names+" descriptions="+descriptions);
+        log.LogInfo("Checks: "+Lookup("you got a <color=#000000>Coin<color=#ffffff>!")+" / "+Lookup("2 Days!")+" / "+Lookup("11 Days!"));
         DialogueUI box=null;
         var samples=new List<DialogueSegment>();
         foreach(var root in scene.GetRootGameObjects()) {

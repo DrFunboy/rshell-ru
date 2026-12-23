@@ -1,0 +1,177 @@
+Pursuer	Преследователь
+Use a life spell and a tracking spell to bring objects to life, the object will then walk towards whatever is closest to them.	«Жизнь» и «Наведение» оживляют предмет. Он пойдёт к тому, что окажется ближе всего.
+Mist	Туман
+Dense thick mist. It floats and is hard to move through.	Густой туман. Он парит в воздухе, и сквозь него трудно пробраться.
+Pulling Area	Зона притяжения
+Cause the area to become magnetic and pull objects into its centre.	Намагничивает область и притягивает предметы к её центру.
+Hyperactive Npc	Гиперактивность
+Combining an npc with an intensity rune causes there thoughts to happen faster, any movement or behavior will be more intense and happen sooner.	Руна усиления заставляет персонажа быстрее соображать. Он двигается и действует гораздо энергичнее.
+Big Portal	Большой портал
+Make the whole area bubble a large portal.	Превращает весь пузырь области в один большой портал.
+Running Npc	Бегун
+Create an npc that wants to run. This npc will move in a pushing direction and keep running in that direction.	Создаёт бегуна. Куда его толкнёшь, туда он и побежит без остановки.
+Magical Automaton	Магический автоматон
+Combining an automaton with a self rune has the automaton cast the spell on itself.	С руной «На себя» автоматон применяет заклинание к самому себе.
+Watching Sensor	Наблюдатель
+Create a sensor automaton that will turn and look towards nearby objects.	Создаёт дозорного, который поворачивается к предметам поблизости.
+Personal Bubble	Личный пузырь
+Attach the area spell to what is casting it. The area will not affect what it is attached to.	Прикрепляет область к заклинателю. На него самого она не действует.
+Pause Time	Остановка времени
+By trying to make something both fast and slow, reality gets confused and instead the object is paused in time. Things that are paused will stay that way until i cast another spell on them, OR if im paused in time i can just jump.	Если одновременно ускорить и замедлить предмет, реальность запутается и остановит для него время. Разморозить его можно другим заклинанием. А если застряла я сама, достаточно прыгнуть.
+Soap	Мыло
+Slippery cleaning soap. soapy objects make bouncy bubbles i can jump on. my sister hated using this stuff. despite that she still wore all kind of fancy fragrances to her meetings and galas... what a phoney	Скользкое мыло. Намыленные предметы пускают упругие пузыри, на которых можно прыгать. Сестра терпеть не могла мыло, зато на все встречи и балы душилась дорогими духами… Вот притворщица!
+Chaos	Хаос
+When the eyes at the end of the long dream stare into mine gazing wonder will they see sadness or true freedom once met upon my head i now know one is not the other and while we hold separate those at that dark tunnel shall be known as solitude a singularity upon themselves reflecting none to see	когда глаза в конце долгого сна заглянут в мои полные изумления глаза увидят ли они печаль или подлинную свободу теперь я знаю что одно не есть другое и пока мы порознь те кто у тёмного тоннеля познают одиночество каждый сам себе целый мир не отражающий никого
+Drift	Дрейф
+Applies a pushing force while turning will cause the movement to drift in an arc.	Толчок во время поворота уводит предмет по дуге.
+Water	Вода
+Combine ice and fire to create water. objects turned into water can be swum through.	Лёд и огонь вместе создают воду. Сквозь превращённые в воду предметы можно плыть.
+Tiny Bubble	Крошечный пузырь
+Combining carefully with an area causes the area to become smaller.	«Ослабление» уменьшает пузырь области.
+Clingy	Прилипала
+Cause the object to become magnetic and bring other objects closer to it when it is alone.	Когда предмет остаётся один, он намагничивается и притягивает к себе другие предметы.
+Bomb	Бомба
+A volatile spell that causes a large explosion when the object is touched.	Нестабильное заклинание. Прикосновение к предмету вызывает мощный взрыв.
+Accel	Разгон
+Short for accelerant, touching this gives me energy and helps me move faster. Some stores sell a drink with this mixed in... i always found it gross	Ускоритель. Придаёт мне сил и скорости при касании. Кое-где его добавляют в напитки… По мне, гадость.
+Snow	Снег
+Feels nice to walk on. i sink down into the snow as i walk through it. i find the numbing feeling of walking barefoot in snow quite nice.	Как же приятно ступать по снегу! Ноги утопают в нём. Люблю, когда босые ступни немеют от холода.
+Stopper	Стопор
+Stopper is an element suspended in reality. trying to touch or move this will have no effect. not even gravity effects stopper.	Этот элемент застыл в пространстве. Его нельзя ни тронуть, ни сдвинуть. Даже сила тяжести на него не действует.
+Lonely	Одиночка
+Create a lonely npc that will push objects away with its magnet.	Создаёт одиночку, который магнитом отталкивает от себя предметы.
+Rocket	Ракета
+Create an interaction trigger that will cause the object to fly upwards when interacted with.	Взаимодействуйте с зачарованным предметом, и он взлетит.
+Hydra	Гидра
+Create multiple streams of magic that seek out their target.	Создаёт несколько волшебных потоков, которые сами находят цель.
+Personal Tower	Личная башня
+Create an automaton, that itself creates another automaton, that then creates another, and another, and another... Resulting in a stack of automatons.	Создаёт автоматон, который создаёт ещё один автоматон, а тот ещё один, и ещё, и ещё… Получается целая башня.
+Spinning Npc	Волчок
+Cause the object to come to life, then spin around as they move.	Оживляет предмет и заставляет его вращаться на ходу.
+Intangible	Неосязаемость
+By combining a rune of life and a rune of destruction i create an intangible effect on targets. when objects are intangible they are removed from reality and can be passed through.	Вместе руны жизни и разрушения делают цель неосязаемой. Предмет исчезает из реальности, и сквозь него можно пройти.
+Leaky	Протечка
+Attach a stream to the object casting the spell.	Прикрепляет поток к тому, кто произнёс заклинание.
+Moving Bubble	Подвижный пузырь
+Attach an area of effect bubble to the end of a stream. The bubble will detach once the stream collides with something.	Помещает пузырь области на конец потока. При столкновении с чем-нибудь пузырь отделяется.
+Electric	Электричество
+Powerful electricity in its elemental form. It will electrify nearby objects and power electrical sensors.	Электричество в чистом виде. Заряжает ближайшие предметы и питает электрические датчики.
+Bouncy Stream	Пружинящий поток
+Combining a stream with goo causes the stream to bounce off walls.	Слизь заставляет поток отскакивать от стен.
+Parachute	Парашют
+Cause the object to turn into gas when it stops being on the ground.	Предмет превращается в газ, как только отрывается от земли.
+Skateboard	Скейтборд
+I use this spell to create a sweet skateboard. just step onto the tile and it speeds under me... it is a little difficult to turn and stop though	Так я делаю себе классный скейтборд. Только встану на плиту, а она уже несётся вперёд… Правда, поворачивать и тормозить трудновато.
+Sticky	Липкость
+Gross sticky slime. It will stick and attach to anything it touches.	Мерзкая липкая жижа. Пристаёт ко всему, чего коснётся.
+Combo	Комбинация
+Add an additional spell effect when magic is cast on an object.	Когда предмет становится целью заклинания, срабатывает ещё один эффект.
+Large Bubble	Большой пузырь
+Combining void with an area causes the area to become larger.	Пустота увеличивает пузырь области.
+Copy	Копия
+Duplicating and removing an object will destroy it while instantly copying the object.	Если одновременно скопировать и удалить предмет, он исчезнет, а его копия тут же появится.
+A Real Mess	Полный хаос
+This spell is a pure disaster. i do not know what i was thinking trying to cast this. just causes random chaos.	Это заклинание — полная катастрофа. О чём я только думала? Один сплошной непредсказуемый хаос.
+Metal	Металл
+By freezing the soft goo i am able to transform it into a heavy material similar in touch to metal. reminds me of when i tried weightlifting.	Замороженная слизь становится тяжёлой и на ощупь напоминает металл. Сразу вспоминаю, как пыталась тягать штангу.
+Portal Remover	Снятие портала
+Remove EVERY portal that is currently active.	Убирает ВСЕ действующие порталы.
+Warp	Скачок
+Combining remove with a magnet breaks the magnetic force. This will cause the magnets to pulse and lift objects upwards and downwards.	«Удаление» нарушает действие магнита. Он начинает пульсировать, поднимая и опуская предметы.
+Many bubbles	Много пузырей
+Create multiple small area of effect bubbles.	Создаёт несколько маленьких пузырей области.
+Back In Time	Назад во времени
+Reverses time on the object after a short delay.	После короткой задержки обращает время для предмета вспять.
+Explosion	Взрыв
+Combining remove with any element will create a powerful explosion of that element.	«Удаление» в сочетании с любой стихией вызывает мощный взрыв этой стихии.
+Jumping Npc	Прыгун
+Cause the brain of the npc to want to jump. A jumping npc will periodically jump upwards.	Персонажу вдруг хочется прыгать, и он то и дело подпрыгивает.
+Broken Magnetic	Сломанный магнит
+Trying to add and remove magnetics to an object at the same time causes the magnet to break and behave oddly.	Если одновременно намагнитить и размагнитить предмет, магнит сломается и начнёт вести себя странно.
+Riser	Подъёмник
+Create a lighter than air gas. things transformed into a riser element will float upwards.	Создаёт газ легче воздуха. Превращённые в него предметы взмывают ввысь.
+push	Толчок
+pull	Притяжение
+rise	Подъём
+slam	Удар вниз
+twist	Поворот
+Wait	Задержка
+Life	Жизнь
+Fast fowra	Ускорение
+Slowmo	Замедление
+Rewind	Перемотка
+Fire	Огонь
+Ice	Лёд
+Goo	Слизь
+Smoke	Дым
+null	Сброс
+Stream	Поток
+Beam	Луч
+Cluster	Рой
+Self	На себя
+Tracking	Наведение
+Dummy	Чучело
+Tile	Плита
+Sensor	Дозорный
+Sequencer	Цепочка
+Proxy	Посредник
+Magnet	Магнит
+Portal	Портал
+Shrink	Уменьшение
+Grow	Рост
+Duplicate	Копия
+On Change	При смене
+OnInteract	При действии
+OnSpell	При попадании
+OnLonely	В одиночестве
+OnTouch	При касании
+Random	Случайность
+Remove	Удаление
+Carefully	Ослабление
+area	Область
+Void	Пустота
+push away what your magic hits.	Отталкивает цель.
+remove the last rune selected.	Убирает последнюю выбранную руну.
+On Interact	При действии
+attach a spell to an object. the spell will activate when interacted with.	Закрепляет на предмете заклинание. Оно сработает при взаимодействии с ним.
+On Spell	При попадании
+attach a spell to an object. the spell will activate when hit with another spell.	Накладывает на предмет чары, которые сработают от другого заклинания.
+fire magic. whatever is hit will turn into fire. it will be hot to the touch	Превращает цель в огонь. Осторожно, горячо!
+create a golem that will cast spells when an objects moves within its sight line	Создаёт голема. Заметив движение, он применит заклинание.
+shrink in size.	Уменьшает цель.
+magic will seek out targets.	Магия сама находит цель.
+could do anything???	Может случиться что угодно!
+bring objects to life.	Оживляет предметы.
+On Lonely	В одиночестве
+attach a spell to an object. the spell will activate when nothing is nearby.	Закрепляет на предмете заклинание. Оно сработает, когда рядом ничего не останется.
+On Touch	При касании
+attach a spell to an object. the spell will activate when touched.	Закрепляет на предмете заклинание. Оно сработает от прикосновения.
+pull what your magic hits.	Притягивает цель к вам.
+freeze an object and then reverse it through time.	Останавливает предмет и обращает для него ход времени вспять.
+create a straw dummy. the dummy will cast a spell using the runes it was cast with.	Создаёт соломенное чучело. Оно колдует с помощью тех же рун, которыми его создали.
+a pink gaseous smoke. It is light fluffy, and soft enough to walk through.	Лёгкий пушистый розовый дым. Сквозь него можно пройти.
+The smallest drop of the Void essence will make other rune effects more intense.	Даже капля эссенции Пустоты усиливает другие руны.
+shoot an object upwards.	Подбрасывает предмет вверх.
+speed up the flow of time.	Ускоряет ход времени.
+give magnetic properties. use once to make objects attract other objects, and twice to make them repel.	Намагничивает предмет. Одно применение притягивает другие предметы, повторное отталкивает.
+magic that removes an object from existence. if cast on an object effected by magic, the magic affecting an object will be removed instead.	Стирает предмет из мира. Если он зачарован, вместо этого снимает чары.
+return an object to its original form.	Возвращает предмету исходный вид.
+create a giant bubble. spells are cast continuously on anything inside the bubble	Создаёт огромный пузырь. Заклинание непрерывно действует на всё внутри.
+spells become a stream of liquid. holding the cast button will continuously create the stream.	Превращает заклинание в струю жидкости. Удерживайте кнопку, чтобы поток не прерывался.
+create a magical hand. it will cast the same spell i do, whenever i cast a spell.	Создаёт волшебную руку. Она повторяет за вами каждое заклинание.
+delay when the magic of a spell activates.	Откладывает срабатывание заклинания.
+make other rune effects less intense.	Ослабляет действие других рун.
+place a tile. it will cast magic whenever stepped on.	Создаёт плиту. Стоит на неё наступить, и она применит заклинание.
+rotate an object clockwise.	Поворачивает предмет по часовой стрелке.
+transform objects into ice. ice is pretty slippy.	Превращает предметы в лёд. Осторожно, скользко!
+the spell will target whoever casts it.	Направляет заклинание на самого заклинателя.
+transform whatever is hit into a portal. anything that touches a portal will be transported to its paired portal.	Превращает цель в портал. Всё, что его коснётся, перенесётся в парный портал.
+grow in size.	Увеличивает цель.
+break into multiple smaller spells.	Разделяет заклинание на несколько мелких.
+spells are cast as a lazer beam. holding the cast button will continuously create a beam.	Выпускает лазерный луч. Удерживайте кнопку для непрерывного действия.
+create a copy of something. only two versions of a single thing can exist at one time.	Создаёт копию предмета. Одновременно могут существовать лишь два экземпляра.
+slow down the speed of time.	Замедляет ход времени.
+an automaton that will cast runes one after the other.	Создаёт автоматон, который применяет руны по очереди.
+attach a spell to an object. the spell will activate when the object moves from the ground to the air, or from the air to the ground.	Закрепляет на предмете заклинание. Оно сработает при отрыве от земли или приземлении.
+slam an object downwards.	С силой швыряет предмет вниз.
+bouncy green goo. easy to stand on but things bounce off it.	Упругая зелёная слизь. На ней легко стоять, а предметы от неё отскакивают.

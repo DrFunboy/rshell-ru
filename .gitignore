@@ -1,1 +1,5 @@
 .idea
+/dist/
+untranslated.tsv
+*.flag
+*.log
