@@ -72,7 +72,7 @@ UI Cancel	Отмена
 To Finish	Завершить
 Lens of truth	Линза истины
 Left Button	Левая кнопка
-hold to save spell to gem	Записать в самоцвет
+hold to save spell to gem	Запись в самоцвет (удерж.)
 Items	Предметы
 Creator Cube	Куб творца
 UI Right Bumper	Меню вправо
@@ -85,7 +85,7 @@ Press to select a rune from the magical book. You can combine up to five runes f
 open spell book	Открыть книгу
 Movement	Движение
 Weird doorways under the sea	Странные двери под водой
-rune menu opening speed	Скорость меню рун
+rune menu opening speed	Скорость открытия меню рун
 you got a	Получено
 UI Sort	Сортировка
 Someone hidden in the library	Кто-то прячется в библиотеке
@@ -117,7 +117,7 @@ move left	Движение влево
 press new input	Нажмите кнопку
 remove extras	Убрать лишнее
 combo page	Страница сочетаний
-dpad navigation in spell book	Крестовина в книге рун
+dpad navigation in spell book	Крестовина в книге заклинаний
 Substate:	Подрежим:
 Speed:	Скорость
 Momentum:	Импульс:
@@ -138,7 +138,7 @@ reset controls to default	Сбросить управление
 You have collected another Memory Gem! Press to cycle between memory gems.	Ещё один самоцвет памяти!\nНажмите, чтобы переключаться между самоцветами.
 Now press to cast your saved gems spell.	Теперь нажмите, чтобы применить заклинание из самоцвета.
 camera up	Камера вверх
-This option will disable the Dpad (the ui alternate move input) from being used when inside the rune spellbook menu. This is so that the menu is not accidentally being navigated if the memory gem input buttons are mapped to the Dpad.	Отключает навигацию крестовиной в книге рун.\n\nТак вы не сдвинете курсор случайно, если на крестовину назначены действия с самоцветами памяти.
+This option will disable the Dpad (the ui alternate move input) from being used when inside the rune spellbook menu. This is so that the menu is not accidentally being navigated if the memory gem input buttons are mapped to the Dpad.	Отключает навигацию крестовиной в книге заклинаний.\n\nТак вы не сдвинете курсор случайно, если на крестовину назначены действия с самоцветами памяти.
 Treasure hunter	Искатель сокровищ
 Painters Brush	Кисть художника
 menu right	Меню вправо
@@ -170,7 +170,7 @@ screensize	Разрешение
 cancel	Отмена
 Press to close the book.	Нажмите, чтобы закрыть книгу.
 menu right alt	Меню вправо (доп.)
-cycle gem left	Прошлый самоцвет
+cycle gem left	Предыдущий самоцвет
 pause	Пауза
 Delete File	Удалить
 Heavens	Небеса
@@ -233,7 +233,7 @@ Interactable:	Объект действия
 border style	Стиль рамки
 master volume	Общая громкость
 combos	Сочетания
-Yummy enjoyer	Любитель вкусностей
+Yummy enjoyer	Любительница вкусняшек
 title of spell combo	Название сочетания рун
 close spell book	Закрыть книгу
 Challenge	Испытание

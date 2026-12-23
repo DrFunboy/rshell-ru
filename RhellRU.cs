@@ -10,7 +10,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-[BepInPlugin("local.rhell.demo.ru","Rhell RU Demo","0.3.0")]
+[BepInPlugin("local.rhell.demo.ru","Rhell RU Demo","0.4.0")]
 [BepInProcess("Rhell.exe")]
 public sealed class RhellRU : BaseUnityPlugin {
     static readonly Dictionary<string,string> map = new Dictionary<string,string>(StringComparer.OrdinalIgnoreCase);
@@ -169,16 +169,23 @@ public sealed class RhellRU : BaseUnityPlugin {
         var p=__instance.GetComponent<TMP_Text>();
         if(p) Support(p);
     }
+    static bool HasDialogueText(string value) {
+        if(string.IsNullOrEmpty(value)) return false;
+        foreach(char ch in tags.Replace(value,"")) if(char.IsLetter(ch)) return true;
+        return false;
+    }
     static void Feed(DialogueUI __instance,List<DialogueSegment> __0) {
         if(!ready || __0==null) return;
         if(__instance.dialogueBox) Support(__instance.dialogueBox);
-        int n=0;
+        int n=0,spoken=0;
         foreach(var part in __0) {
             if(part==null || string.IsNullOrEmpty(part.dialogue)) continue;
             part.dialogue=Lookup(part.dialogue,"Dialogue");
+            if(!HasDialogueText(part.dialogue)) continue;
+            spoken++;
             if(cyr.IsMatch(part.dialogue)) n++;
         }
-        log.LogInfo("Dialogue RU "+n+"/"+__0.Count);
+        log.LogInfo("Dialogue RU "+n+"/"+spoken+"; non-text="+(__0.Count-spoken));
     }
     static void Loaded(Scene sc,LoadSceneMode mode) {
         if(!ready && sc.buildIndex!=1 && sc.buildIndex!=3) return;
@@ -207,10 +214,51 @@ public sealed class RhellRU : BaseUnityPlugin {
             if(test && sc.buildIndex==1) CheckRender(sc);
         } catch(Exception e) { log.LogError(e); }
     }
+    // Measure the menu in its own scene, which can load before becoming active.
+    static void CheckMenu(Scene scene) {
+        Canvas.ForceUpdateCanvases();
+        int checkedLabels=0,truncated=0;
+        using(var actual=new TextGenerator())
+        using(var reference=new TextGenerator()) {
+            foreach(var root in scene.GetRootGameObjects()) {
+                foreach(var t in root.GetComponentsInChildren<Text>()) {
+                    if(!t.isActiveAndEnabled || !cyr.IsMatch(t.text) || !t.font) continue;
+                    var rect=t.rectTransform.rect;
+                    if(rect.width<=0 || rect.height<=0) continue;
+                    var settings=t.GetGenerationSettings(rect.size);
+                    if(!actual.Populate(t.text,settings)) continue;
+                    if(settings.resizeTextForBestFit) {
+                        if(actual.fontSizeUsedForBestFit<=0) continue;
+                        settings.fontSize=actual.fontSizeUsedForBestFit;
+                        settings.resizeTextForBestFit=false;
+                    }
+                    settings.verticalOverflow=VerticalWrapMode.Overflow;
+                    if(!reference.Populate(t.text,settings)) continue;
+                    checkedLabels++;
+                    if(actual.characterCountVisible<reference.characterCountVisible) {
+                        truncated++;
+                        log.LogWarning("Menu text cut: "+t.name);
+                    }
+                }
+                foreach(var t in root.GetComponentsInChildren<TMP_Text>()) {
+                    if(!t.isActiveAndEnabled || !cyr.IsMatch(t.text)) continue;
+                    checkedLabels++;
+                    if(t.isTextTruncated) {
+                        truncated++;
+                        log.LogWarning("Menu TMP cut: "+t.name);
+                    }
+                }
+            }
+        }
+        log.LogInfo("Menu layout: labels="+checkedLabels+"; truncated="+truncated);
+    }
     // Optional one-shot check on a temporary, offscreen text object. No game state is advanced.
     static void CheckRender(Scene scene) {
         test=false;
         Missing.Check();
+        CheckMenu(scene);
+        if(HasDialogueText(" <color=#000000>[[...]]</color>") || !HasDialogueText("Да!") || !HasDialogueText("Hi"))
+            log.LogError("Dialogue text filter failed");
         int names=0,descriptions=0;
         foreach(var root in scene.GetRootGameObjects()) {
             foreach(var rune in root.GetComponentsInChildren<UISelectableSpell>(true)) {
