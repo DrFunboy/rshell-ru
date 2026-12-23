@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rhell · Примерка шрифтов</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--base:#19152a;--cream:#fff2d6;--mint:#80e5d3;--dim:#cec3db}
+body{margin:0 auto;padding:36px 4vw 40px;max-width:1550px;background:var(--base);color:var(--cream);font:17px/1.48 "Segoe UI",sans-serif}
+header,.toolbar,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{color:var(--mint);letter-spacing:.16em;font-size:14px;font-weight:700}
+h1{font-size:clamp(28px,4vw,47px);letter-spacing:-.03em;line-height:1.12;margin:26px 0 10px}
+p{margin:0;color:var(--dim)}
+a{color:var(--mint);letter-spacing:normal;text-underline-offset:4px}
+.toolbar{margin:24px 0 20px}
+nav{display:flex;gap:7px;flex-wrap:wrap}
+button,select{background:#342c47;color:var(--cream);padding:10px 14px;font:600 16px "Segoe UI",sans-serif;border:1px solid #554b69;border-radius:10px;cursor:pointer}
+button:hover,select:hover{border-color:var(--mint)}
+button[aria-pressed=true]{background:var(--mint);color:var(--base);border-color:var(--mint)}
+select{width:100%;margin:16px 0 8px;min-height:44px}
+:focus-visible{outline:3px solid #ffca81;outline-offset:3px}
+output{font-size:22px;font-weight:700;color:#ffca81;white-space:nowrap;letter-spacing:.06em}
+main{display:grid;grid-template-columns:320fr 465fr 470fr;gap:14px}
+section{min-width:0;background:#241f36;border-radius:20px;overflow:hidden;padding:18px}
+h2{font-size:24px;margin:0 0 13px}
+small{display:block;color:var(--dim);font-size:15px;margin-bottom:8px}
+.sample{position:relative;overflow:hidden;border-radius:12px}
+.sample img{position:absolute;height:auto;pointer-events:none}
+section p{font-size:16px;line-height:1.4;margin-top:12px}
+footer{border-top:1px solid #463c59;margin:24px 0 12px;padding-top:16px;color:var(--dim);font-size:15px}
+footer p{max-width:90ch}
+details{margin-top:16px;color:var(--dim);font-size:15px}
+summary{cursor:pointer;color:var(--mint)}
+details a{display:inline-block;margin:8px 18px 0 0}
+@media(max-width:980px){
+  body{max-width:630px;padding:20px}
+  main{grid-template-columns:1fr}
+  section:first-child .sample{max-width:360px;margin:auto}
+  section:first-child{order:0}
+}
+</style>
+<header><span>✦ &nbsp; RHELL &nbsp; / &nbsp; v0.4.1</span><a href="comparison-ru.png">Вся таблица ↗</a></header>
+<h1>Примерка шрифтов</h1>
+<p>Сверху — оригинал, снизу — ваш вариант. Выберите шрифт для каждой части игры или примените одну гарнитуру ко всем.</p>
+<div class="toolbar">
+<nav aria-label="Готовые сочетания"></nav>
+<output aria-live="polite"></output>
+</div>
+<main></main>
+<noscript><a href="comparison-ru.png">Открыть сравнение без JavaScript</a></noscript>
+<footer>
+<p>Варианты A–E повторяют строчный регистр меню Rhell. Размеры подобраны по высоте букв. Это макет, в игре переносы и сглаживание могут отличаться.</p>
+<button id="copy">Скопировать выбор</button>
+</footer>
+<details><summary>Гарнитуры и источники</summary>
+<p>Все пять вариантов содержат 66 русских букв, включая Ё и ё. Лицензия каждой гарнитуры — SIL OFL 1.1. Образцы набраны заранее, для просмотра не требуется устанавливать шрифты. Ссылки ведут в репозиторий Google Fonts.</p>
+</details>
+<script>
+const fonts = [
+  ["RU","Roboto Bold","Текущий шрифт демоверсии 0.4.0."],
+  ["A","M PLUS Rounded 1c Bold","Узкие округлые буквы и ровный ритм. По форме близок к меню Rhell.","mplusrounded1c"],
+  ["B","Nunito ExtraBold","Плотные округлые буквы хорошо читаются в длинных записях.","nunito"],
+  ["C","Balsamiq Sans Bold","По характеру близок к репликам Kronika. Для знака «№» нужен запасной шрифт.","balsamiqsans"],
+  ["D","Shantell Sans 650","Неровные рукописные штрихи придают репликам живую интонацию.","shantellsans"],
+  ["E","Comfortaa Bold","Геометрические формы и тонкие штрихи. Обратите внимание на строчные «т» и «г».","comfortaa"]
+];
+const columns = [
+  ["Меню","Ubuntu-Title",301,299,"Начать игру. Настройки."],
+  ["Диалоги","Kronika",628,429,"Эй, малой! Знаешь, где тут библиотека?"],
+  ["Журнал","Vanilla Extract",1084,440,"Я очнулась в темнице. Здесь холодно, сыро и грязно. Надо искать выход."]
+];
+const presets = [["Рекомендация","ACB"],["Как в 0.4.0","RRR"],...fonts.slice(1).map(([id])=>[id,id.repeat(3)])];
+function add(parent,tag,text){
+  const el=document.createElement(tag);
+  if(text)el.textContent=text;
+  parent.append(el);
+  return el;
+}
+// Each cell is cropped from the same 1560 × 1302 comparison sheet.
+function sample(parent,x,width,row,label){
+  const cell=add(parent,"div");
+  cell.className="sample";
+  cell.style.aspectRatio=width+"/116";
+  const img=add(cell,"img");
+  img.alt=label;
+  img.src="comparison-ru.png";
+  img.style.width=(1560/width*100)+"%";
+  img.style.left=(-x/width*100)+"%";
+  setRow(img,row);
+  return img;
+}
+function setRow(img,row){
+  img.style.top=(-(195+148*row)/116*100)+"%";
+}
+const cells=columns.map(([title,source,x,width,text])=>{
+  const section=add(document.querySelector("main"),"section");
+  add(section,"h2",title);
+  add(section,"small","Оригинал · "+source);
+  sample(section,x,width,0,"Английский образец "+source);
+  const select=add(section,"select");
+  select.setAttribute("aria-label",title);
+  fonts.forEach(([key,name],i)=>select.add(new Option(key+" · "+name,i)));
+  select.onchange=update;
+  return {select,img:sample(section,x,width,1,text),info:add(section,"p")};
+});
+const buttons=presets.map(([label,code])=>{
+  const b=add(document.querySelector("nav"),"button",label);
+  b.onclick=()=>apply(code);
+  return b;
+});
+const copy=document.getElementById("copy");
+function apply(code){
+  cells.forEach(({select},i)=>select.selectedIndex=fonts.findIndex(f=>f[0][0]===code[i]));
+  update();
+}
+function update(){
+  const keys=cells.map(({select,img,info})=>{
+    const i=select.selectedIndex;
+    setRow(img,i+1);
+    info.textContent=fonts[i][2];
+    return fonts[i][0];
+  });
+  const code=keys.map(k=>k[0]).join("");
+  buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(presets[i][1]===code)));
+  document.querySelector("output").textContent=keys.join(" / ");
+  copy.textContent="Скопировать выбор";
+}
+copy.onclick=async()=>{
+  const text=cells.map(({select},i)=>columns[i][0]+" — "+select.selectedOptions[0].text).join(", ");
+  try{await navigator.clipboard.writeText(text);copy.textContent="Скопировано";}
+  catch{window.prompt("Скопируйте свой выбор",text);}
+};
+for(const [,name,,folder] of fonts.slice(1)){
+  add(document.querySelector("details"),"a",name).href="https://github.com/google/fonts/tree/main/ofl/"+folder;
+}
+apply("ACB");
+</script>
+</html>
